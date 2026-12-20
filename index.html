@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform Engineering Leadership — Progress Hub</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--accent:#2457c5;--good:#16794b;--soft:#edf3ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#14213d;color:#fff;padding:28px max(20px,calc((100% - 1050px)/2))}
+header h1{margin:0 0 6px;font-size:clamp(23px,4vw,34px)}header p{margin:0;color:#d6e0f2}
+main{max-width:1050px;margin:24px auto;padding:0 18px 50px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.metric{font-size:28px;font-weight:750}.muted{color:var(--muted)}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}
+.progress{height:9px;background:#e9eef6;border-radius:20px;overflow:hidden}.bar{height:100%;background:var(--accent);width:0}
+button,select,input,textarea{font:inherit}button{border:0;border-radius:9px;padding:10px 14px;background:var(--accent);color:#fff;cursor:pointer;font-weight:650}button.secondary{background:#e9eef8;color:#20365f}button.danger{background:#fff0f0;color:#9b2424}
+button:focus,input:focus,textarea:focus,select:focus{outline:3px solid #b8cdfd;outline-offset:1px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}
+label{display:block;font-weight:650;margin:10px 0 5px}input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:9px;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}.lesson{border:1px solid var(--line);padding:12px;border-radius:10px;margin:8px 0;display:flex;gap:12px;align-items:flex-start}.lesson input{width:auto;margin-top:5px}
+.tag{font-size:12px;padding:3px 8px;border-radius:20px;background:var(--soft);color:#244a9b}
+.small{font-size:13px}.week{margin:12px 0}.week summary{cursor:pointer;font-weight:700;padding:8px 0}
+#checkpoint{min-height:240px;font-family:ui-monospace,monospace;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}
+@media(max-width:600px){header{padding:22px 18px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Platform Engineering Leadership</h1>
+<p>Your 8-week career transition workspace · 30 minutes a day · ₹45 LPA target (negotiable)</p>
+</header>
+<main>
+<section class="grid">
+ <div class="card"><div class="muted small">Programme progress</div><div class="metric" id="doneMetric">0 / 56</div><div class="progress"><div class="bar" id="progressBar"></div></div><div class="muted small" id="progressText">No sessions completed yet</div></div>
+ <div class="card"><div class="muted small">Current position</div><div class="metric" id="currentDay">Week 1 · Day 1</div><div class="muted small">AWS enterprise account architecture</div></div>
+ <div class="card"><div class="muted small">Daily commitment</div><div class="metric">30 min</div><div class="muted small">10 learn · 10 scenario · 5 leadership · 5 recall</div></div>
+</section>
+
+<section class="card">
+<h2>1. Your baseline and career objective</h2>
+<div class="grid">
+<div><h3>Career target</h3><p>Engineering Manager / Platform Engineering Manager / Senior DevOps Engineering Manager / Associate Director</p><p><b>Compensation:</b> ₹45 LPA, negotiable</p><p><b>Experience:</b> approximately 19 years in IT</p></div>
+<div><h3>Starting baseline</h3><ul>
+<li>AWS: understands services; limited hands-on</li>
+<li>Terraform: syntax and basic resources</li>
+<li>Kubernetes: Helm deployments and basic troubleshooting</li>
+<li>CI/CD: practical release and deployment experience</li>
+<li>IDP/GitOps: CI/CD and automation exposure; needs deeper architecture</li>
+</ul></div>
+</div>
+<p class="muted small">Rule: distinguish personally implemented, architected/led, team-delivered, limited exposure and aspirational skills. Never claim hands-on work you did not do.</p>
+</section>
+
+<section class="card">
+<h2>2. Eight-week roadmap</h2>
+<div id="roadmap"></div>
+</section>
+
+<section class="card">
+<h2>3. Current session notes</h2>
+<label for="topic">Session topic</label><input id="topic" value="AWS enterprise account architecture">
+<label for="learned">What I learned</label><textarea id="learned" placeholder="Record the concepts you can now explain..."></textarea>
+<label for="gaps">Gaps / mistakes to revisit</label><textarea id="gaps" placeholder="What was unclear? What did I get wrong?"></textarea>
+<label for="answer">My scenario answer / design decisions</label><textarea id="answer" placeholder="Record your reasoning and trade-offs..."></textarea>
+<label for="readiness">Self-assessed confidence (1–5)</label>
+<select id="readiness"><option value="1">1 — Not yet clear</option><option value="2">2 — Need substantial help</option><option value="3" selected>3 — Understand basics</option><option value="4">4 — Can explain and defend</option><option value="5">5 — Can apply independently</option></select>
+<div class="row" style="margin-top:12px">
+<button id="saveNotes">Save session notes</button><button class="secondary" id="completeDay">Mark current day complete</button>
+</div>
+<p class="muted small" id="saveStatus">Data is saved in this browser on this device. Export backups regularly.</p>
+</section>
+
+<section class="card">
+<h2>4. Generate your next-chat handover</h2>
+<p class="muted">Copy this checkpoint and paste it into a new ChatGPT conversation. It includes your baseline, progress, latest notes and exact next action.</p>
+<textarea id="checkpoint" readonly></textarea>
+<div class="row" style="margin-top:10px"><button id="copyCheckpoint">Copy checkpoint</button><button class="secondary" id="refreshCheckpoint">Refresh checkpoint</button></div>
+</section>
+
+<section class="card">
+<h2>5. Backup and restore</h2>
+<p class="muted small">Export a JSON backup before changing browsers or devices. The HTML file itself does not sync your progress to GitHub.</p>
+<div class="row"><button id="exportData">Export progress backup</button><label class="secondary" style="padding:9px 12px;border-radius:9px;cursor:pointer">Import backup <input id="importData" type="file" accept=".json,application/json" style="display:none"></label><button class="danger" id="resetData">Reset progress</button></div>
+</section>
+<footer>Private learning tracker · No account or external service required · Keep your exported backup safe</footer>
+</main>
+<script>
+const weeks = [
+["Week 1 — AWS architecture",["AWS accounts, Regions and Availability Zones","AWS Organizations and account separation","VPC, CIDR and subnet design","Route tables, Internet Gateway and NAT","Security Groups vs Network ACLs","IAM users, roles, policies and cross-account access","Design a production VPC and explain the trade-offs"]],
+["Week 2 — Enterprise Terraform",["Providers, resources, data sources and dependency graph","Variables, outputs, locals and expressions","State: purpose, lifecycle and risks","Remote backend, locking and state access","Module design, inputs, outputs and versioning","Drift detection, plan review and safe remediation","Design an enterprise Terraform workflow"]],
+["Week 3 — Kubernetes architecture",["Control plane and worker nodes","Pods, Deployments and ReplicaSets","Services and service discovery","Ingress, load balancers and DNS","ConfigMaps, Secrets and workload identity","RBAC, requests, limits and scheduling","Explain and troubleshoot a production deployment"]],
+["Week 4 — Helm, GitOps and CI/CD",["Helm chart structure and templates","values.yaml, overrides and environment configuration","Argo CD architecture and reconciliation","GitOps repository and promotion strategy","Deployment strategies, rollback and recovery","CI vs CD responsibilities and pipeline security","Design an end-to-end GitOps delivery flow"]],
+["Week 5 — Internal Developer Platform",["What an IDP is and what it is not","Platform team, product thinking and users","Golden paths and service templates","Self-service infrastructure provisioning","Policy guardrails and developer autonomy","Platform adoption and developer experience metrics","Design an IDP for 10 engineering teams"]],
+["Week 6 — SRE, DevSecOps and FinOps",["SLI, SLO and error budgets","Monitoring, observability and alert quality","Incident response and post-incident learning","Security scanning and supply-chain controls","Cloud cost allocation and tagging","Rightsizing, budgets and cost governance","Create a platform operational governance framework"]],
+["Week 7 — Engineering leadership",["Team topology, ownership and interfaces","Capacity planning and prioritisation","Technical debt and platform roadmap","DORA metrics and engineering productivity","Stakeholder conflict and influencing without authority","Hiring, coaching and performance conversations","Present an engineering strategy with measurable outcomes"]],
+["Week 8 — Interview and market readiness",["AWS architecture interview scenario","Terraform architecture and state challenge","Kubernetes troubleshooting interview","IDP and platform system-design interview","People leadership and stakeholder scenarios","Resume truth audit and evidence bank","Full mock interview and readiness review"]]
+];
+const key="platformLeadershipTrackerV1";
+let state=JSON.parse(localStorage.getItem(key)||"null")||{completed:[],notes:{},current:0};
+const all=weeks.flatMap((w,wi)=>w[1].map((t,di)=>({week:wi,day:di,title:t})));
+function save(){localStorage.setItem(key,JSON.stringify(state));render()}
+function nextIndex(){for(let i=0;i<all.length;i++)if(!state.completed.includes(i))return i;return 55}
+function render(){
+ const n=state.completed.length, pct=Math.round(n/56*100);
+ document.getElementById("doneMetric").textContent=n+" / 56";
+ document.getElementById("progressBar").style.width=pct+"%";
+ document.getElementById("progressText").textContent=pct+"% completed";
+ const idx=nextIndex();state.current=idx;
+ document.getElementById("currentDay").textContent="Week "+(all[idx].week+1)+" · Day "+(all[idx].day+1);
+ document.getElementById("topic").value=state.notes.topic||all[idx].title;
+ document.getElementById("learned").value=state.notes.learned||"";
+ document.getElementById("gaps").value=state.notes.gaps||"";
+ document.getElementById("answer").value=state.notes.answer||"";
+ document.getElementById("readiness").value=state.notes.readiness||"3";
+ const root=document.getElementById("roadmap");root.innerHTML="";
+ weeks.forEach((w,wi)=>{
+  const d=document.createElement("details");d.className="week";d.open=wi===Math.floor(idx/7);
+  const s=document.createElement("summary");s.textContent=w[0]+" · "+state.completed.filter(x=>Math.floor(x/7)===wi).length+"/7 complete";d.appendChild(s);
+  w[1].forEach((t,di)=>{
+   const id=wi*7+di,lab=document.createElement("label");lab.className="lesson";
+   const cb=document.createElement("input");cb.type="checkbox";cb.checked=state.completed.includes(id);
+   cb.addEventListener("change",()=>{state.completed=cb.checked?[...state.completed,id]:state.completed.filter(x=>x!==id);save()});
+   const span=document.createElement("span");span.textContent="Day "+(di+1)+": "+t;
+   lab.append(cb,span);d.appendChild(lab);
+  });root.appendChild(d);
+ });
+ buildCheckpoint();
+}
+function saveNotes(){state.notes={topic:topic.value,learned:learned.value,gaps:gaps.value,answer:answer.value,readiness:readiness.value};localStorage.setItem(key,JSON.stringify(state));document.getElementById("saveStatus").textContent="Saved locally at "+new Date().toLocaleString();buildCheckpoint()}
+function buildCheckpoint(){
+ const idx=nextIndex(),item=all[idx],n=state.notes||{};
+ const completed=state.completed.map(i=>"Week "+(all[i].week+1)+" Day "+(all[i].day+1)+": "+all[i].title);
+ const text=`CONTINUITY CHECKPOINT — PLATFORM ENGINEERING LEADERSHIP CAREER TRANSITION
+
+Act as my long-term technical mentor and career-transition coach. Continue from this checkpoint; do not restart or repeat mastered material without reason.
+
+CAREER OBJECTIVE
+- Approximately 19 years in IT; currently an Engineering Manager.
+- Target: Platform Engineering Manager / Senior DevOps Engineering Manager / Associate Director / related platform leadership roles.
+- Target compensation: ₹45 LPA, negotiable.
+- Goal: genuinely earn the technical and leadership confidence to defend my resume and succeed in senior interviews.
+
+ACTUAL BASELINE
+- AWS: understands services; limited hands-on.
+- Terraform: syntax and basic resources.
+- Kubernetes: deploys with Helm; basic troubleshooting.
+- CI/CD: practical release and deployment experience.
+- IDP/GitOps: CI/CD and deployment automation exposure; needs deeper architecture.
+- Daily study time: 30 minutes.
+- Prefer free/lightweight labs; avoid unnecessary paid cloud usage.
+
+LEARNING METHOD
+- 10 min concept; 10 min enterprise scenario; 5 min leadership perspective; 5 min interview challenge.
+- Teach architectural reasoning and trade-offs, not memorisation.
+- Distinguish personally implemented, architected/led, team-delivered, limited exposure and aspirational claims. Never invent experience.
+
+ROADMAP
+${weeks.map((w,i)=>`${i+1}. ${w[0]}`).join("\n")}
+
+COMPLETED SESSIONS (${state.completed.length}/56)
+${completed.length?completed.join("\n"):"None yet"}
+
+CURRENT / NEXT SESSION
+Week ${item.week+1}, Day ${item.day+1}: ${item.title}
+
+LATEST SESSION NOTES
+Topic: ${n.topic||"Not recorded"}
+Learned: ${n.learned||"Not recorded"}
+Gaps: ${n.gaps||"Not recorded"}
+Scenario / decisions: ${n.answer||"Not recorded"}
+Confidence: ${n.readiness||"Not assessed"}/5
+
+INSTRUCTIONS FOR THIS CHAT
+1. Start with the current/next session above.
+2. Ask me to reason through the scenario before revealing the solution.
+3. Evaluate my reasoning, explain trade-offs and correct misconceptions.
+4. At session end, provide an updated checkpoint in the same structure so I can paste it back into this tracker or the next chat.
+5. Keep a parallel resume truth audit and interview evidence bank.
+`;
+ document.getElementById("checkpoint").value=text;
+}
+document.getElementById("saveNotes").onclick=saveNotes;
+document.getElementById("completeDay").onclick=()=>{saveNotes();let i=nextIndex();if(!state.completed.includes(i))state.completed.push(i);state.notes={};save()};
+document.getElementById("copyCheckpoint").onclick=async()=>{buildCheckpoint();try{await navigator.clipboard.writeText(checkpoint.value);saveStatus.textContent="Checkpoint copied. Paste it into a new ChatGPT conversation."}catch(e){checkpoint.select();document.execCommand("copy");saveStatus.textContent="Checkpoint selected/copied. Paste it into a new conversation."}};
+document.getElementById("refreshCheckpoint").onclick=buildCheckpoint;
+document.getElementById("exportData").onclick=()=>{saveNotes();let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="platform-leadership-progress.json";a.click();URL.revokeObjectURL(a.href)};
+document.getElementById("importData").onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.completed)||!x.notes)throw Error();state=x;save();saveStatus.textContent="Backup imported."}catch(err){alert("That backup file could not be read.")}};
+document.getElementById("resetData").onclick=()=>{if(confirm("Reset all saved progress and notes on this browser? Export a backup first if needed.")){state={completed:[],notes:{},current:0};save()}};
+render();
+</script>
+</body></html>
